@@ -6,12 +6,15 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:24:59 by user              #+#    #+#             */
-/*   Updated: 2026/12/12 16:33:57 by user             ###   ########.fr       */
+/*   Updated: 2026/12/12 17:20:11 by user             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBMEM_H
 # define LIBMEM_H
+# ifndef ALIGNMENT
+#  define ALIGNMENT 8
+# endif
 # include <stddef.h>
 
 typedef struct s_arena

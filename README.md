@@ -1,5 +1,5 @@
 # Libmem
-Libmem is a simple library that contains multiple memory utils, it was written because I wanted to be the author of every single part of my code, and therefore was not able to use an already existing (better) memory management library.
+Libmem is a simple library that contains multiple memory utils, it was written because I wanted to be the author of every single part of my code, and therefore was not able to use an already existing (better) memory management library.<br>
 
 # Installation
 
@@ -20,4 +20,3 @@ debug: CFLAGS+= -g3 -fsanitize=address,undefined  -fno-omit-frame-pointer
 using `make debug`
 
 # Features
-

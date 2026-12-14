@@ -1,10 +1,12 @@
 CC=cc
 CFLAGS=-Wall -Wextra -Werror
 SRC_DIR=./src/
-INCLUDES = -I./include/ -I./src/internal
+LIBFT_INCLUDE ?= ../libft/include/
+INCLUDES = -I./include/ -I./src/internal -I$(LIBFT_INCLUDE)
 BUILD_DIR=./build/
 
-SOURCES = $(addprefix $(SRC_DIR)arena/, arena_new.c arena_hasspace.c arena_alloc.c)
+SOURCES = $(addprefix $(SRC_DIR)arena/, arena_new.c arena_hasspace.c \
+		  arena_alloc.c arena_realloc.c arena_free_all.c)
 OBJECTS = $(patsubst $(SRC_DIR)%.c, $(BUILD_DIR)%.o, $(SOURCES))
 
 NAME=libmem.a

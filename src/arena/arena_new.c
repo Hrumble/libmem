@@ -6,7 +6,7 @@
 /*   By: user <ngero@student.codam.nl>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:39:50 by user              #+#    #+#             */
-/*   Updated: 2026/12/12 16:40:05 by user             ###   ########.fr       */
+/*   Updated: 2026/12/14 19:25:45 by ngero            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ t_arena	*arena_new(size_t capacity)
 	if (!a)
 		return (NULL);
 	a->capacity = capacity;
-	a->ptr = (char *)a + sizeof(t_arena);
-	a->offset = a->ptr;
+	a->ptr = (unsigned char *)a + sizeof(t_arena);
+	a->start = a->ptr;
 	return (a);
 }

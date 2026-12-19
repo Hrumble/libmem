@@ -14,8 +14,6 @@
 
 void	arena_free_all(t_arena *arena)
 {
-	if (!arena)
-		return ;
 	arena->ptr = arena->start;
-	arena->previous_ptr = arena->ptr;
+	arena->previous_ptr = arena->start;
 }

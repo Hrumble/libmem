@@ -12,9 +12,10 @@
 
 #include "libft.h"
 #include "libmem.h"
+#include <assert.h>
 #include <stddef.h>
 
-static void	*_new_alloc(t_arena *arena, const unsigned char *old_memory,
+static void	*_new_alloc(t_arena *arena, const char *old_memory,
 		size_t old_size, size_t new_size)
 {
 	void	*alloc;
@@ -28,10 +29,9 @@ static void	*_new_alloc(t_arena *arena, const unsigned char *old_memory,
 void	*arena_realloc(t_arena *arena, const void *old_memory,
 		size_t old_size, size_t new_size)
 {
-	const unsigned char	*old_mem = (unsigned char *)old_memory;
+	const char	*old_mem = (char *)old_memory;
 
-	if (old_mem < arena->start || old_mem > arena->ptr)
-		return (0);
+	assert(old_mem >= arena->start && old_mem < arena->ptr);
 	if (old_mem == arena->previous_ptr)
 	{
 		if (arena->previous_ptr + new_size > arena->start + arena->capacity)

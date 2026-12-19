@@ -19,16 +19,15 @@
 
 typedef struct s_arena
 {
-	size_t			capacity;
-	unsigned char	*ptr;
-	unsigned char	*previous_ptr;
-	unsigned char	*start;
+	size_t	capacity;
+	char	*start;
+	char	*ptr;
+	char	*previous_ptr;
 }	t_arena;
 
-// Mallocs a new arena with the provided capacity
-// note: the malloc will be slightly bigger than the requested capacity,
-// as the arena is also stored on there.
-t_arena	*arena_new(size_t capacity);
+// Mallocs a new arena with the provided capacity, stores it in the given
+// arena pointer, returns 0 on failure, 1 otherwise.
+int		arena_new(t_arena *arena, size_t capacity);
 // Allocates a block of memory within the arena, returns the pointer to that
 // block. Allocation fails if the arena does not have enough space
 void	*arena_alloc(t_arena *arena, size_t size);

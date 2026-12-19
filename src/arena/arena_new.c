@@ -13,15 +13,15 @@
 #include "libmem.h"
 #include <stdlib.h>
 
-t_arena	*arena_new(size_t capacity)
+int	arena_new(t_arena *arena, size_t capacity)
 {
-	t_arena	*a;
+	char	*buf;
 
-	a = malloc((sizeof(t_arena) + capacity));
-	if (!a)
-		return (NULL);
-	a->capacity = capacity;
-	a->ptr = (unsigned char *)a + sizeof(t_arena);
-	a->start = a->ptr;
-	return (a);
+	buf = malloc(capacity);
+	if (!buf)
+		return (0);
+	arena->capacity = capacity;
+	arena->ptr = buf;
+	arena->start = buf;
+	return (1);
 }
